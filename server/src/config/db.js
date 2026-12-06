@@ -11,7 +11,10 @@ export async function connectDatabase() {
     return true;
   }
   if (!connectionPromise) {
-    connectionPromise = mongoose.connect(process.env.MONGODB_URI).catch((error) => {
+    connectionPromise = mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 4500,
+      connectTimeoutMS: 4500,
+    }).catch((error) => {
       connectionPromise = null;
       throw error;
     });
